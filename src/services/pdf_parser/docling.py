@@ -40,15 +40,15 @@ class DoclingParser:
             # This happens only once per DoclingParser instance
             self._warmed_up = True
 
-    def _validate_pdf(self, pdf_path: Path) -> bool:
-        """Comprehensive PDF validation including size and page limits.
+    def _validate_pdf(self, pdf_path: Path) -> int:
+        """Comprehensive # Validate size/format; returns total page count. Raises PDFValidationError if invalid.
 
         :param pdf_path: Path to PDF file
-        :returns: True if PDF appears valid and within limits, False otherwise
+            :returns: Total number of pages. Raises PDFValidationError if the file is missing, empty, too large, or not a PDF.
         """
         try:
             # Check file exists and is not empty
-            if pdf_path.stat().st_size == 0:
+            if pdf_path.stat().st_size == 0: 
                 logger.error(f"PDF file is empty: {pdf_path}")
                 raise PDFValidationError(f"PDF file is empty: {pdf_path}")
 
@@ -73,14 +73,12 @@ class DoclingParser:
             pdf_doc = pdfium.PdfDocument(str(pdf_path))
             actual_pages = len(pdf_doc)
             pdf_doc.close()
-
             if actual_pages > self.max_pages:
                 logger.warning(
-                    f"PDF has {actual_pages} pages, exceeding limit of {self.max_pages} pages. Skipping processing to avoid performance issues."
+                    f"PDF has {actual_pages} pages; parsing only the first {self.max_pages}."
                 )
-                raise PDFValidationError(f"PDF has too many pages: {actual_pages} > {self.max_pages}")
 
-            return True
+            return actual_pages
 
         except PDFValidationError:
             raise
@@ -97,14 +95,15 @@ class DoclingParser:
         """
         try:
             # Validate PDF first (includes size and page limits)
-            self._validate_pdf(pdf_path)
+            total_pages = self._validate_pdf(pdf_path)
+            pages_parsed = min(total_pages, self.max_pages)
 
             # Warm up models on first use
             self._warm_up_models()
 
             # Convert PDF using the modern API
             # Limit processing to avoid memory issues with large papers
-            result = self._converter.convert(str(pdf_path), max_num_pages=self.max_pages, max_file_size=self.max_file_size_bytes)
+            result = self._converter.convert(str(pdf_path), page_range=(1, self.max_pages), max_file_size=self.max_file_size_bytes)
 
             # Extract structured content
             doc = result.document
@@ -137,7 +136,7 @@ class DoclingParser:
                 raw_text=doc.export_to_text(),
                 references=[],
                 parser_used=ParserType.DOCLING,
-                metadata={"source": "docling", "note": "Content extracted from PDF, metadata comes from arXiv API"},
+                metadata={"source": "docling", "total_pages": total_pages, "pages_parsed": pages_parsed, "truncated": total_pages > self.max_pages, "note": "Content extracted from PDF, metadata comes from arXiv API"},
             )
 
         except PDFValidationError as e:
