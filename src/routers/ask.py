@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 import time
 from typing import Dict, List
 
@@ -8,6 +9,8 @@ from fastapi.responses import StreamingResponse
 from src.dependencies import CacheDep, EmbeddingsDep, LangfuseDep, OllamaDep, OpenSearchDep
 from src.schemas.api.ask import AskRequest, AskResponse
 from src.services.langfuse.tracer import RAGTracer
+
+CITATION = re.compile(r"arXiv:\s*(\d{4}\.\d{4,5})(?:v\d+)?", re.IGNORECASE)
 
 logger = logging.getLogger(__name__)
 
@@ -142,24 +145,30 @@ async def ask_question(
                 answer = rag_response.get("answer", "Unable to generate answer")
                 rag_tracer.end_generation(gen_span, answer, request.model)
 
+            # Keep only sources the answer actually cites (subset of retrieved)
+            cited = set(CITATION.findall(answer))
+            sources = [s for s in sources if s.rsplit("/", 1)[-1].removesuffix(".pdf") in cited]
+
             # Prepare response
+            search_mode = "bm25" if not request.use_hybrid else "hybrid"
             response = AskResponse(
                 query=request.query,
                 answer=answer,
                 sources=sources,
                 chunks_used=len(chunks),
-                search_mode="bm25" if not request.use_hybrid else "hybrid",
+                search_mode=search_mode,
             )
 
             rag_tracer.end_request(trace, answer, time.time() - start_time)
 
-            # Store response in exact match cache
+            # Store the FILTERED response in the exact-match cache
             if cache_client:
                 try:
                     await cache_client.store_response(request, response)
                 except Exception as e:
                     logger.warning(f"Failed to store response in cache: {e}")
 
+            logger.info(f"Successfully generated answer for query: '{request.query}'")
             return response
 
         except Exception as e:

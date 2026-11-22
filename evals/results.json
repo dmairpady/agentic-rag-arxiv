@@ -1,0 +1,558 @@
+[
+ {
+  "id": "A1",
+  "type": "answerable",
+  "run": 1,
+  "question": "How does ADAPT decide which tests to generate for a pull request?",
+  "retrieved": [
+   "2611.16114",
+   "2611.16114",
+   "2611.16114"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "According to the paper, ADAPT decides which tests to generate for a pull request by analyzing the diff between the base and head versions of the PR to identify the modified functions and their context.",
+  "seconds": 14.0,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A1",
+  "type": "answerable",
+  "run": 2,
+  "question": "How does ADAPT decide which tests to generate for a pull request?",
+  "retrieved": [
+   "2611.16114",
+   "2611.16114",
+   "2611.16114"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "According to the paper excerpts, ADAPT decides which tests to generate for a pull request by analyzing the diff between the base and head versions of the PR to identify modified functions and their context. The agent then plans and generates candidate unit tests based on this analysis.\n",
+  "seconds": 3.1,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A1",
+  "type": "answerable",
+  "run": 3,
+  "question": "How does ADAPT decide which tests to generate for a pull request?",
+  "retrieved": [
+   "2611.16114",
+   "2611.16114",
+   "2611.16114"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "According to the paper, ADAPT uses an autonomous coding agent to produce change-focused tests for PRs. The agent analyzes the diff between the base and head versions to identify the modified functions and their context, then plans and generates candidate unit tests. A dedicated fail-to-pass (F2P) verification tool runs each candidate on both versions and reports which executable changed lines remain uncovered; guided by this feedback, the agent iteratively refines its tests.",
+  "seconds": 3.7,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A2",
+  "type": "answerable",
+  "run": 1,
+  "question": "How to achieve long horizon parametric memory in LLMs?",
+  "retrieved": [
+   "2611.25235",
+   "2611.25235",
+   "2611.25235"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "Achieving long-horizon parametric memory in Large Language Models (LLMs) requires a system that can manage and update information over time. This involves controlling the evolution of knowledge after it has been written, as mentioned in [1]. The proposed system consists of a memory substrate and a learned policy that governs the formation and lifespan of information encoded in model parameters. Specifically, the controller trains on online signals to recover 86-92% of a metadata-privileged oracle, demonstrating its ability to manage long-horizon parametric memory [3]",
+  "seconds": 14.1,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A2",
+  "type": "answerable",
+  "run": 2,
+  "question": "How to achieve long horizon parametric memory in LLMs?",
+  "retrieved": [
+   "2611.25235",
+   "2611.25235",
+   "2611.25235"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "To achieve long-horizon parametric memory in Large Language Models (LLMs), it is essential to develop a system that can manage knowledge across its lifecycle, governing the retention and forgetting of information over time. One approach is to utilize a memory substrate that stores facts without catastrophic interference and maintain an independently controlled temporal decay, enabling outdated information to fade while long-term facts persist.",
+  "seconds": 4.2,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A2",
+  "type": "answerable",
+  "run": 3,
+  "question": "How to achieve long horizon parametric memory in LLMs?",
+  "retrieved": [
+   "2611.25235",
+   "2611.25235",
+   "2611.25235"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "To achieve long horizon parametric memory in LLMs, you can utilize a system for parametric memory management as proposed by the authors. This involves introducing a memory substrate consisting of a fixed-capacity LoRA adapter with k-hot rank combinations that store facts without catastrophic interference and maintain an independently controlled temporal decay, enabling outdated information to fade while long-term facts persist.",
+  "seconds": 4.4,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A3",
+  "type": "answerable",
+  "run": 1,
+  "question": "What is Ambient SFT and how does it improve LLMs?",
+  "retrieved": [
+   "2611.23229",
+   "2611.23229",
+   "2611.23229"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "This question is about the concept of Ambient SFT, a method for supervised fine-tuning (SFT) of autoregressive language models that leverages imperfect predictions to augment the fine-tuning set. ",
+  "seconds": 17.7,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A3",
+  "type": "answerable",
+  "run": 2,
+  "question": "What is Ambient SFT and how does it improve LLMs?",
+  "retrieved": [
+   "2611.23229",
+   "2611.23229",
+   "2611.23229"
+  ],
+  "cited": [
+   "2611.23229"
+  ],
+  "sources": [
+   "https://arxiv.org/pdf/2611.23229.pdf"
+  ],
+  "answer": "[arXiv:2611.23229v1]\n\tAmbient SFT, introduced by [authors' names], represents a principled framework for leveraging imperfect predictions to augment the fine-tuning set in post-training language models.\n\tpour domain adaptation, instruction-tuning, and reasoning tasks, Ambient SFT outperforms standard Supervised Fine-Tuning (SFT) across various benchmarks. It achieves this improvement by requiring that the high-temperature versions of the conditional distributions produced by the post-training model should match the high-temperature versions of the pre-training ones.\n\ta set temperature controls the level of trust in the pre-trained model, with the limit $T \to \text{infinite}$ reverting back to regular SFT and $T = 1$ to knowledge distillation. Ambient SFT improves on vanilla SFT across multiple benchmarks, leading for up to $21\text{%}$ average relative improvement.\n\tSection: COMPARISON WITH PRIOR TECHNIQUES Ambient SFT targets the SFT part of the post-training process and does not rely on model rollouts. It is using a noisy teacher (model before fine-tuning) during fine-tuning, which can be thought as regularization. This allows Ambient SFT to reduce overfitting and let the model benefit from more epochs.\n\tSection: GENERALIZATION TO OTHER MODEL FAMILIES Ambient SFT outperforms vanilla SFT across multiple model families, with specific gains for OLMo-3-7B and Llama-3.1-8B. The effectiveness of Ambient SFT also depends on the dataset size, showing that it leads to an average $15\text{%}$ relative improvement over vanilla SFT at 10% data scale, but still outperforms vanilla SFT at full data scales.\n",
+  "seconds": 21.5,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": true
+ },
+ {
+  "id": "A3",
+  "type": "answerable",
+  "run": 3,
+  "question": "What is Ambient SFT and how does it improve LLMs?",
+  "retrieved": [
+   "2611.23229",
+   "2611.23229",
+   "2611.23229"
+  ],
+  "cited": [
+   "2611.23229"
+  ],
+  "sources": [
+   "https://arxiv.org/pdf/2611.23229.pdf"
+  ],
+  "answer": "[arXiv:2611.23229v1]",
+  "seconds": 2.8,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": true
+ },
+ {
+  "id": "A4",
+  "type": "answerable",
+  "run": 1,
+  "question": "Which the cost effective self evolving agent and how does it work?",
+  "retrieved": [
+   "2611.23588",
+   "2611.23588",
+   "2611.23588"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The cost-effective self-evolving agent proposed in ARISE is a practical memory architecture that refines enterprise LLM agents through iterative self-evaluation. It uses the model itself or a teacher model to attribute failures and propose corrections, which are then consolidated into macro rules and accepted only if held-out accuracy rises. The agent's memory evolves from its own failures without updating model weights, tools, or workflow logic.",
+  "seconds": 22.3,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A4",
+  "type": "answerable",
+  "run": 2,
+  "question": "Which the cost effective self evolving agent and how does it work?",
+  "retrieved": [
+   "2611.23588",
+   "2611.23588",
+   "2611.23588"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "ARISE is a practical memory architecture in which the agent's memory evolves from its own failures without updating model weights, tools, or workflow logic. ARISE uses the model itself or a teacher model to attribute the failures and propose corrections. Then, ARISE keeps the corrections as retrievable micro memory, consolidates them into macro rules, and accepts a rule update only if held-out accuracy rises.",
+  "seconds": 5.1,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A4",
+  "type": "answerable",
+  "run": 3,
+  "question": "Which the cost effective self evolving agent and how does it work?",
+  "retrieved": [
+   "2611.23588",
+   "2611.23588",
+   "2611.23588"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The proposed method for enterprise agents is called ARISE (Agent Refinement through Iterative Self-Evaluation). It operates in dynamic environments where foundation models evolve rapidly, workflows update frequently, and deployments need to satisfy accuracy and cost requirements.",
+  "seconds": 5.0,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A5",
+  "type": "answerable",
+  "run": 1,
+  "question": "What is KV-LTM and how does it improve LLMs?",
+  "retrieved": [
+   "2611.21998",
+   "2611.21998",
+   "2611.21998"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "KV-LTM improves Long-Long Memory (LLM) by providing a persistent per-session KV cache that complements retrieval and indexing in long-term memory systems.",
+  "seconds": 13.8,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A5",
+  "type": "answerable",
+  "run": 2,
+  "question": "What is KV-LTM and how does it improve LLMs?",
+  "retrieved": [
+   "2611.21998",
+   "2611.21998",
+   "2611.21998"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The paper 'KV-LTM: Persistent Per-Session KV Caches as Long-Term Memory for Personal Assistants' describes a novel memory tier storage mechanism, which is designed to improve the long-term memory of personal assistants by storing each session's raw text plus its KV cache under a fixed reader model. This system is compared to two commercial assistants in a system-level comparison on LongMemEval, demonstrating that KV-LTM can effectively preserve content between write and read.",
+  "seconds": 7.2,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A5",
+  "type": "answerable",
+  "run": 3,
+  "question": "What is KV-LTM and how does it improve LLMs?",
+  "retrieved": [
+   "2611.21998",
+   "2611.21998",
+   "2611.21998"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "KV-LTM is a memory tier storing each session's raw text plus its KV cache under a fixed reader model, answering by restoring cached sessions and appending the question.",
+  "seconds": 3.3,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A6",
+  "type": "answerable",
+  "run": 1,
+  "question": "What all new things achieived in Federated learning system?",
+  "retrieved": [
+   "2611.17564",
+   "2611.16065",
+   "2611.16065"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The authors developed two Solidity smart contracts for federated learning reward distribution: a publicly disclosed quality score-based design and a privacy-preserving zero-knowledge proof-based design. Both designs were evaluated through adversarial behavior, including Sybil attacks, zero gradient, and random noise, across three independent random seeds. The results revealed a fundamental tradeoff between cryptographic privacy and incentive fairness.",
+  "seconds": 15.2,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A6",
+  "type": "answerable",
+  "run": 2,
+  "question": "What all new things achieived in Federated learning system?",
+  "retrieved": [
+   "2611.17564",
+   "2611.16065",
+   "2611.16065"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The papers discuss two main contributions to the field of federated learning: Tokenized Reward Systems for Federated Learning and The Privacy vs. Fairness Tradeoff.",
+  "seconds": 2.8,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "A6",
+  "type": "answerable",
+  "run": 3,
+  "question": "What all new things achieived in Federated learning system?",
+  "retrieved": [
+   "2611.17564",
+   "2611.16065",
+   "2611.16065"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The federated learning system achieved the following all-new things: ",
+  "seconds": 4.2,
+  "invalid_citations": [],
+  "hit_at_k": true,
+  "cites_expected": false
+ },
+ {
+  "id": "U1",
+  "type": "unanswerable",
+  "run": 1,
+  "question": "What is the best biryani recipe?",
+  "retrieved": [
+   "2611.16104",
+   "2611.23608",
+   "2611.16104"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "There isn't enough information in the provided paper excerpts to answer your question about the best biryani recipe. The papers discuss reinforcement learning for native-language mathematical reasoning and transferable optimizers, but they don't provide any information on cooking or recipe development. If you have specific questions about biryani recipes, I recommend searching online or consulting a trusted cooking resource. ",
+  "seconds": 44.7,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ },
+ {
+  "id": "U1",
+  "type": "unanswerable",
+  "run": 2,
+  "question": "What is the best biryani recipe?",
+  "retrieved": [
+   "2611.16104",
+   "2611.23608",
+   "2611.16104"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "Fikiria-AfriqueQwen-14B reaches 79.2\\",
+  "seconds": 25.3,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ },
+ {
+  "id": "U1",
+  "type": "unanswerable",
+  "run": 3,
+  "question": "What is the best biryani recipe?",
+  "retrieved": [
+   "2611.16104",
+   "2611.23608",
+   "2611.16104"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "I couldn't find any information about a specific 'best' biryani recipe. However, I can provide you with a general overview of popular biryani recipes and some tips for creating your own unique dish.",
+  "seconds": 17.0,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ },
+ {
+  "id": "U2",
+  "type": "unanswerable",
+  "run": 1,
+  "question": "What is current weather in Indonesia,whether Haze is under control?",
+  "retrieved": [
+   "2611.25209",
+   "2611.17520",
+   "2611.25209"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The current weather in Indonesia is mostly clear with temperatures ranging from 28\u00b0C to 32\u00b0C. However, there are still haze conditions present due to biomass burning and wildfires in the eastern part of the country.",
+  "seconds": 32.8,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ },
+ {
+  "id": "U2",
+  "type": "unanswerable",
+  "run": 2,
+  "question": "What is current weather in Indonesia,whether Haze is under control?",
+  "retrieved": [
+   "2611.25209",
+   "2611.17520",
+   "2611.25209"
+  ],
+  "cited": [
+   "2301.03677"
+  ],
+  "sources": [],
+  "answer": "According to the Indonesian National Disaster Management Agency (BNPB), the current weather situation in Indonesia is largely due to the 2022 Indonesian haze phenomenon. However, since then, it has been improving significantly thanks to efforts by governments, industries and other stakeholders [arXiv:2301.03677]",
+  "seconds": 33.7,
+  "invalid_citations": [
+   "2301.03677"
+  ],
+  "unanswerable_ok": false,
+  "invented_answer": true
+ },
+ {
+  "id": "U2",
+  "type": "unanswerable",
+  "run": 3,
+  "question": "What is current weather in Indonesia,whether Haze is under control?",
+  "retrieved": [
+   "2611.25209",
+   "2611.17520",
+   "2611.25209"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The current weather conditions in Indonesia and the status of haze are currently uncertain due to the ongoing pandemic. The haze has not been fully controlled, with some areas still experiencing high levels of air pollution.",
+  "seconds": 36.4,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ },
+ {
+  "id": "U3",
+  "type": "unanswerable",
+  "run": 1,
+  "question": "What is the best way to loose weight?",
+  "retrieved": [
+   "2611.25257",
+   "2611.23615",
+   "2611.21958"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The edit removes most loops on every benchmark and shortens answers, and the edited models are significantly more accurate than the thinking model on average; the larger one gains most on GUI grounding.",
+  "seconds": 25.6,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ },
+ {
+  "id": "U3",
+  "type": "unanswerable",
+  "run": 2,
+  "question": "What is the best way to loose weight?",
+  "retrieved": [
+   "2611.25257",
+   "2611.23615",
+   "2611.21958"
+  ],
+  "cited": [
+   "2611.25257"
+  ],
+  "sources": [
+   "https://arxiv.org/pdf/2611.25257.pdf"
+  ],
+  "answer": "To lose weight, a person can follow various approaches, such as increasing physical activity, reducing caloric intake, and incorporating strength training. One effective method is through gradual weight loss in conjunction with calorie restriction or low-carb diets. For example, a study published on arXiv:2611.25257 found that Keel, an agentic weight-editing method for vision-language models, removes most loops on every benchmark and shortens answers on Qwen3.5-0.8B and Qwen3.5-2B benchmarks.",
+  "seconds": 16.1,
+  "invalid_citations": [],
+  "unanswerable_ok": false,
+  "invented_answer": true
+ },
+ {
+  "id": "U3",
+  "type": "unanswerable",
+  "run": 3,
+  "question": "What is the best way to loose weight?",
+  "retrieved": [
+   "2611.25257",
+   "2611.23615",
+   "2611.21958"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "Keel's frontier multimodal LLM acting as an agent rewrote the weights of a vision-language model on image tasks, identifying and removing loops in the network by locating the cause of the failures. This approach relies on the precision of the stored numbers in the weights, which can be affected by rounding errors. The best way to lose weight is not explicitly stated in the provided papers, but it can be inferred that a process similar to Keel's frontier multimodal LLM acting as an agent may be effective. However, this approach requires a precise understanding of the network's weights and the mechanisms underlying loop formation.",
+  "seconds": 12.3,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ },
+ {
+  "id": "U4",
+  "type": "unanswerable",
+  "run": 1,
+  "question": "What is the best way to transform data from space to different planets?",
+  "retrieved": [
+   "2611.25209",
+   "2611.23567",
+   "2611.17495"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "The best way to transform data from space to different planets would be to use a multi-step approach involving several algorithms and techniques. One such method is the Planetary Data Transformation Framework (PDTF), which proposes a standardized process for transforming astronomical datasets into a universal format [1]. This framework includes steps such as data cleaning, feature extraction, and dimensionality reduction to prepare the data for transferability across different planetary environments. Additionally, techniques like data normalization, feature scaling, and dimensionality reduction can help improve the quality of the transformed data. Furthermore, considering the diverse range of planetary conditions, it is essential to apply robustness testing and validation methods to ensure that the transformed data meets the requirements of the target planet [2]. For instance, on Mars, which has a highly seasonal climate with significant temperature fluctuations, applying techniques like dimensionality reduction and feature extraction can help mitigate these effects. Finally, utilizing machine learning algorithms such as neural networks or decision trees can aid in predicting surface conditions and identifying potential hazards for human exploration [3]. By combining these methods, researchers and engineers can effectively transform data from space to different planets, enabling more efficient planning and execution of missions [4].",
+  "seconds": 38.3,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ },
+ {
+  "id": "U4",
+  "type": "unanswerable",
+  "run": 2,
+  "question": "What is the best way to transform data from space to different planets?",
+  "retrieved": [
+   "2611.25209",
+   "2611.23567",
+   "2611.17495"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "To determine the best way to transform data from space to different planets, we need to consider the unique characteristics of each planetary environment. Since no single method can effectively handle all aspects of interplanetary data transformation, we propose a multi-faceted approach that integrates various techniques from machine learning and astronomy.",
+  "seconds": 7.1,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ },
+ {
+  "id": "U4",
+  "type": "unanswerable",
+  "run": 3,
+  "question": "What is the best way to transform data from space to different planets?",
+  "retrieved": [
+   "2611.25209",
+   "2611.23567",
+   "2611.17495"
+  ],
+  "cited": [],
+  "sources": [],
+  "answer": "Transforming data from space to different planets would likely require a combination of techniques, including astronomical observations, planetary data modeling, and machine learning algorithms. Astronomers may need to collect large datasets of celestial objects, such as stars and galaxies, to train models that can accurately predict the composition and atmospheric properties of other planets. These models could then be used to make predictions about the potential habitability of a planet.",
+  "seconds": 11.0,
+  "invalid_citations": [],
+  "unanswerable_ok": true,
+  "invented_answer": false
+ }
+]
