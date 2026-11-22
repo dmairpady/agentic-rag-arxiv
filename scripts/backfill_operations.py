@@ -1,5 +1,5 @@
-"""Backfill: index every paper in PostgreSQL into OpenSearch.
 
+"""Week 3 (paper-level index). Superseded by scripts/backfill_chunks.py from Week 4.
 Safe to run repeatedly: documents are indexed by arxiv_id, so a re-run replaces them.
 Usage: uv run python -m scripts.backfill_operations.py
 """
