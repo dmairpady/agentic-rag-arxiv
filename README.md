@@ -2,6 +2,13 @@
 Built on the [jamwithai production-agentic-rag-course](https://github.com/jamwithai/production-agentic-rag-course) (Weeks 1–5).
 My additions: eval harness, PDF truncation fix, rate-limit backoff, citation-based sources.
 
+## Engineering notes
+Week-by-week notes: predictions, measurements, bugs found and fixes.
+- [Week 2: ingestion pipeline](docs/notes/week2.md)
+- [Week 3: OpenSearch & BM25](docs/notes/week3.md)
+- [Week 4: chunking & hybrid search (33% of papers were silently unsearchable)](docs/notes/week4.md)
+- [Week 5: RAG + eval harness](docs/notes/week5.md)
+- [Week 6: Langfuse tracing & Redis cache (generation = 95% of latency)](docs/notes/week6.md)
 ## What I found and fixed
 
 | Problem | Before | After |

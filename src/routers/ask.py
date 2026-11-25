@@ -161,8 +161,8 @@ async def ask_question(
 
             rag_tracer.end_request(trace, answer, time.time() - start_time)
 
-            # Store the FILTERED response in the exact-match cache
-            if cache_client:
+            # Only cache answers that cite a retrieved paper; never spread uncited answers
+            if cache_client and response.sources:
                 try:
                     await cache_client.store_response(request, response)
                 except Exception as e:

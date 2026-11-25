@@ -4,7 +4,7 @@ import logging
 from datetime import timedelta
 from typing import Optional
 
-import redis
+import redis.asyncio as redis  # CHANGED: async client
 from src.config import RedisSettings
 from src.schemas.api.ask import AskRequest, AskResponse
 
@@ -36,14 +36,12 @@ class CacheClient:
         """Find cached response for exact query match."""
         try:
             cache_key = self._generate_cache_key(request)
-
-            # Simple Redis GET operation - O(1)
-            cached_response = self.redis.get(cache_key)
+            cached_response = await self.redis.get(cache_key)  # CHANGED: await
 
             if cached_response:
                 try:
                     response_data = json.loads(cached_response)
-                    logger.info(f"Cache hit for exact query match")
+                    logger.info("Cache hit for exact query match")
                     return AskResponse(**response_data)
                 except json.JSONDecodeError as e:
                     logger.warning(f"Failed to deserialize cached response: {e}")
@@ -59,16 +57,13 @@ class CacheClient:
         """Store response for exact query matching."""
         try:
             cache_key = self._generate_cache_key(request)
-
-            # Simple Redis SET operation with TTL
-            success = self.redis.set(cache_key, response.model_dump_json(), ex=self.ttl)
+            success = await self.redis.set(cache_key, response.model_dump_json(), ex=self.ttl)  # CHANGED: await
 
             if success:
                 logger.info(f"Stored response in exact cache with key {cache_key[:16]}...")
                 return True
-            else:
-                logger.warning(f"Failed to store response in cache")
-                return False
+            logger.warning("Failed to store response in cache")
+            return False
 
         except Exception as e:
             logger.error(f"Error storing in cache: {e}")
