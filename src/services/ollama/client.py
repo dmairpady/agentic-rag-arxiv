@@ -21,6 +21,12 @@ class OllamaClient:
         self.prompt_builder = RAGPromptBuilder()
         self.response_parser = ResponseParser()
 
+    def get_langchain_model(self, model: str, temperature: float = 0.0):
+        """LangChain chat model on the same Ollama server, used by the agent nodes."""
+        from langchain_ollama import ChatOllama
+
+        return ChatOllama(base_url=self.base_url, model=model, temperature=temperature)
+
     async def health_check(self) -> Dict[str, Any]:
         """
         Check if Ollama service is healthy and responding.

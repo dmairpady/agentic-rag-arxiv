@@ -1,8 +1,9 @@
 import logging
 import time
+import re
 from typing import Dict, List, Optional
 
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, ToolMessage
 from langfuse.langchain import CallbackHandler
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -28,6 +29,8 @@ from .tools import create_retriever_tool
 
 logger = logging.getLogger(__name__)
 
+CITATION = re.compile(r"arXiv:\s*(\d{4}\.\d{4,5})(?:v\d+)?", re.IGNORECASE)
+RETRIEVED_ID = re.compile(r"""["']arxiv_id["']:\s*["'](\d{4}\.\d{4,5})(?:v\d+)?["']""")
 
 class AgenticRAGService:
     """Agentic RAG service 
@@ -290,7 +293,7 @@ class AgenticRAGService:
 
             # Extract results
             answer = self._extract_answer(result)
-            sources = self._extract_sources(result)
+            sources = self._extract_sources(result, answer)
             retrieval_attempts = result.get("retrieval_attempts", 0)
             reasoning_steps = self._extract_reasoning_steps(result)
 
@@ -348,18 +351,17 @@ class AgenticRAGService:
         final_message = messages[-1]
         return final_message.content if hasattr(final_message, "content") else str(final_message)
 
-    def _extract_sources(self, result: dict) -> List[dict]:
-        """Extract sources from graph result."""
-        sources = []
-        relevant_sources = result.get("relevant_sources", [])
+    def _extract_sources(self, result: dict, answer: str) -> List[str]:
+        """Sources = papers that were retrieved AND cited in the answer (never invented IDs)."""
+        retrieved: List[str] = []
+        for message in result.get("messages", []):
+            if isinstance(message, ToolMessage):
+                for arxiv_id in RETRIEVED_ID.findall(str(message.content)):
+                    if arxiv_id not in retrieved:
+                        retrieved.append(arxiv_id)
 
-        for source in relevant_sources:
-            if hasattr(source, "to_dict"):
-                sources.append(source.to_dict())
-            elif isinstance(source, dict):
-                sources.append(source)
-
-        return sources
+        cited = set(CITATION.findall(answer))
+        return [f"https://arxiv.org/pdf/{i}.pdf" for i in retrieved if i in cited]
 
     def _extract_reasoning_steps(self, result: dict) -> List[str]:
         """Extract reasoning steps from graph result."""
