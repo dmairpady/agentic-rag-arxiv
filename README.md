@@ -4,12 +4,12 @@ My additions: eval harness, PDF truncation fix, rate-limit backoff, citation-bas
 
 ## Engineering notes
 Week-by-week notes: predictions, measurements, bugs found and fixes.
-- [Week 2: ingestion pipeline](docs/notes/week2.md)
-- [Week 3: OpenSearch & BM25](docs/notes/week3.md)
-- [Week 4: chunking & hybrid search (33% of papers were silently unsearchable)](docs/notes/week4.md)
-- [Week 5: RAG + eval harness](docs/notes/week5.md)
-- [Week 6: Langfuse tracing & Redis cache (generation = 95% of latency)](docs/notes/week6.md)
-- [ Week 7: Agentic RAG with LangGraph (guardrail, grading, query rewriting)](docs/notes/week7.md)
+- [Week 2: ingestion pipeline](docs/notes/week_2_notes.md)
+- [Week 3: OpenSearch & BM25](docs/notes/week_3_notes.md)
+- [Week 4: chunking & hybrid search (33% of papers were silently unsearchable)](docs/notes/week_4_notes.md)
+- [Week 5: RAG + eval harness](docs/notes/week_5_notes.md)
+- [Week 6: Langfuse tracing & Redis cache (generation = 95% of latency)](docs/notes/week_6_notes.md)
+- [ Week 7: Agentic RAG with LangGraph (guardrail, grading, query rewriting)](docs/notes/week_7_notes.md)
 ## What I found and fixed
 
 | Problem | Before | After |
